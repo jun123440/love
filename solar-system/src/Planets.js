@@ -243,7 +243,7 @@ export class Planets {
                     'pluto': 'moon.jpg'
                 };
                 material = new THREE.MeshBasicMaterial({
-                    map: this.loadTexture(TX + texMap[cfg.type])
+                    map: this.loadTexture(cfg.type === 'mercury' ? './atlas/maps/mercury-low.jpg' : TX + texMap[cfg.type])
                 });
             }
             const mesh = new THREE.Mesh(this.sharedSphereGeo, material);

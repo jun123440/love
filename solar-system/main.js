@@ -43,9 +43,36 @@ if (is3D) {
 }
 
 const statusDiv = document.createElement('div');
-statusDiv.style.cssText = "position:absolute; top:10px; left:10px; color:#0f0; font-family:monospace; pointer-events:none;";
+statusDiv.style.cssText = "position:absolute; top:68px; left:16px; color:#8ef5c8; font-family:monospace; font-size:13px; pointer-events:none; z-index:100;";
 statusDiv.innerText = "\u7CFB\u7EDF\u5C31\u7EEA";
 document.body.appendChild(statusDiv);
+
+const ATLAS_BODY_MAP = {
+    '\u592A\u9633\u7CFB': 'sun',
+    '\u592A\u9633': 'sun',
+    '\u6C34\u661F': 'mercury',
+    '\u91D1\u661F': 'venus',
+    '\u5730\u7403': 'earth',
+    '\u6708\u7403': 'moon',
+    '\u706B\u661F': 'mars',
+    '\u6728\u661F': 'jupiter',
+    '\u571F\u661F': 'saturn',
+    '\u5929\u738B\u661F': 'uranus',
+    '\u6D77\u738B\u661F': 'neptune'
+};
+const atlasFocusLink = document.getElementById('atlas-focus-link');
+function syncAtlasFocusLink() {
+    if (!atlasFocusLink) return;
+    const key = currentTarget && ATLAS_BODY_MAP[currentTarget.name];
+    if (key) {
+        const label = currentTarget.name === '\u592A\u9633\u7CFB' ? '\u592A\u9633' : currentTarget.name;
+        atlasFocusLink.href = './atlas/#' + key;
+        atlasFocusLink.textContent = '\u9AD8\u6E05\u8FD1\u89C2 ' + label + ' \u2197';
+        atlasFocusLink.hidden = false;
+    } else {
+        atlasFocusLink.hidden = true;
+    }
+}
 
 const loadingDiv = document.getElementById('loading');
 if (loadingDiv) loadingDiv.style.display = 'none';
@@ -308,6 +335,7 @@ function handleDoubleClick() {
         if (planetsSystem) planetsSystem.setPausedPlanet(null);
         targetRadius = 150;
     }
+    syncAtlasFocusLink();
 }
 
 function showGalaxyMap() {
@@ -417,6 +445,7 @@ window.warpToSystem = function(name) {
                 currentTarget = { name: name, mesh: sys.group.children[0], radius: sys.group.children[0].scale.x };
                 targetRadius = currentTarget.radius * 6.0;
             }
+            syncAtlasFocusLink();
         }, 500);
     }, 1000);
 }
