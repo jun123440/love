@@ -1,5 +1,6 @@
 // 新增作品时，在数组中添加一条记录。id 唯一，category 使用现有分类。
 window.COLLECTION = [
+  { id:'critical-light', title:'临界光轨', subtitle:'只差 0.001，光能逃出去吗？', category:'cosmos', url:'../critical-light/', description:'旋转视角，开关引力透镜，观察两束几乎重合的光如何分别落入黑洞和逃向远方。' },
   { id:'black-hole', title:'Black Hole', subtitle:'引力之下，光的另一种轨迹', category:'cosmos', url:'../black-hole.html', description:'黑洞与相对论光线追踪的可视化实验。打开作品，探索光线在引力场中的轨迹。' },
   { id:'particle-magic', title:'Particle Magic', subtitle:'让指尖成为粒子的引力', category:'interactive', url:'../particle-magic/', description:'以手势控制粒子形态的交互实验。作品使用摄像头识别手势，请在支持摄像头的设备中体验。' },
   { id:'earth-plus', title:'Earth, in Motion', subtitle:'昼夜交替，周而复始', category:'cosmos', url:'../earth-plus/', description:'具有真实昼夜循环的地球可视化。观察光与影在球体表面的缓慢交替。' },
