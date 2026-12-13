@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ef">
+<title>江西服装学院 · 主教学楼 3D</title>
+<meta name="description" content="转动视角，沿江西服装学院主教学楼的弧形长廊走近穹顶与中央门廊，欣赏楼前花园的日夜景色。">
+<meta property="og:image" content="https://jun123440.dpdns.org/previews/jift.webp">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="three.module.js">
+</head>
+<body>
+<main id="stage">
+<canvas id="view" tabindex="0" aria-label="江西服装学院主教学楼三维模型，拖动旋转，滚轮缩放，双击聚焦"></canvas>
+<div id="shade"></div>
+<div id="status" role="status"><img src="mark.svg" alt="">正在搭建校园模型…</div>
+<header>
+<div class="title">
+ <img class="logo" src="mark.svg" alt="">
+ <div><h1>江西服装学院<span class="seal">江服</span></h1>
+ <div class="subtitle"><b>主教学楼</b><i></i>MAIN TEACHING BUILDING</div></div>
+</div>
+<div class="tools">
+ <div class="panel time" role="group" aria-label="光照">
+  <button id="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2M12 20v2M22 12h-2M4 12H2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><span>日景</span></button>
+  <button id="night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3a9 9 0 1 0 10.7 10.7Z"/><path d="M17 3v5m-2.5-2.5h5M20.5 9v2m-1-1h2"/></svg><span>夜景</span></button>
+ </div>
+ <button class="panel round" id="info" title="模型说明" aria-label="模型说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 10h1v6m-1.3 0h2.6M12 7v.18" stroke-width="2"/></svg></button>
+ <button class="panel round" id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+</header>
+<div class="panel zoom">
+ <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+ <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+ <button id="reset" title="复位视角" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .9 7M4 4v6h6"/></svg></button>
+</div>
+<footer>
+ <div id="tips"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span>拖动旋转</span><b>·</b><span id="pinch">滚轮缩放</span><b>·</b><span id="focus">双击聚焦</span></div>
+ <nav class="panel" aria-label="视角">
+  <button data-shot="0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg>全景</button>
+  <button data-shot="1"><svg viewBox="0 0 24 24"><path d="M1 20h22M2 20V9h6V7h8v2h6v11M8 20V9m8 0v11M5 12v1m0 3v1m14-5v1m0 3v1m-8 3v-6h2v6M9 7a3 3 0 0 1 6 0M12 4V2"/></svg>正立面</button>
+  <button data-shot="2"><svg viewBox="0 0 24 24"><path d="M3 14h18M5 14a7 8 0 0 1 14 0M9 14a3 8 0 0 1 6 0M12 6V2M10.5 4h3M5 16v5m4-5v5m6-5v5m4-5v5M3 21h18"/></svg>穹顶</button>
+  <button data-shot="3"><svg viewBox="0 0 24 24"><path d="M2 9V7l10-5 10 5v2Zm3 3v6m4-6v6m6-6v6m4-6v6M2 21h20M12 6h.1"/></svg>门廊</button>
+  <button data-shot="4"><svg viewBox="0 0 24 24"><path d="M12 21V11m0 5-3-3m3 1 3-3M8 21h8M6 16a4 4 0 0 1 0-8 6 6 0 1 1 12 0 4 4 0 0 1 0 8"/></svg>花园</button>
+ </nav>
+ <button id="spin" class="panel" aria-pressed="false" title="自动环绕"><svg viewBox="0 0 24 24"><path d="m9 6 7 5-7 5Z" fill="currentColor" stroke-width="1.2"/><path d="M5 10c-6 3-2 10 7 10s13-7 7-10"/></svg><span>自动环绕</span></button>
+</footer>
+</main>
+<dialog id="about">
+ <button class="round" id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <img src="mark.svg" alt=""><h2>主教学楼</h2>
+ <p>从广场望向主教学楼，拱窗沿两翼展开，中央六根高柱托起檐口。切换至穹顶视角，可以看清鼓座上的拱窗和顶端的小亭。</p>
+ <p>模型依据学校公开的立面线稿、<a href="https://www.jift.edu.cn/xxgk/xydt.htm" target="_blank" rel="noopener">校园地图</a>和<a href="https://www.jift.edu.cn/" target="_blank" rel="noopener">官网航拍</a>手工重建。尺寸按画面比例估算，背面、屋面和园景有艺术化补全，未建室内。仅供观赏。</p>
+ <p class="keys">拖动旋转，右键拖动或双指平移，双击模型定位细节。数字键 1–5 切换视角，R 键复位。</p>
+ <a href="../" class="back">← 返回作品集</a>
+</dialog>
+<script type="module" src="viewer.js"></script>
+</body></html>

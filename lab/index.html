@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>实验版 · 无言的技术游乐场</title>
-<meta name="description" content="实验版本页：编辑式排版 + 横向滚动精选 + 自定义光标。十五个能跑起来的小作品，全部纯前端。">
+<meta name="description" content="实验版本页：编辑式排版 + 横向滚动精选 + 自定义光标。十七个能跑起来的小作品，全部纯前端。">
 <meta name="theme-color" content="#08090b">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://jun123440.dpdns.org/lab/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="无言 · 一个人的技术游乐场">
-<meta property="og:description" content="十五个能跑起来的小作品：WebGL 地球、相对论黑洞、粒子告白、手势魔法、像素贪吃蛇。">
+<meta property="og:description" content="十七个能跑起来的小作品：WebGL 地球、相对论黑洞、粒子告白、手势魔法、像素贪吃蛇。">
 <meta property="og:url" content="https://jun123440.dpdns.org/lab/">
 <meta property="og:image" content="https://jun123440.dpdns.org/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -419,7 +419,7 @@ html:not(.js) .ticker-track{animation:none}
   <section class="hero">
     <div class="hero-top">
       <span class="label anim">Personal Archive — <span id="clock">--:--:--</span></span>
-      <span class="label anim" style="text-align:right">15 Works / 5 Categories<br>Pure Frontend · No Build</span>
+      <span class="label anim" style="text-align:right">17 Works / 5 Categories<br>Pure Frontend · No Build</span>
     </div>
     <h1 id="heroTitle">
       <span class="ln"><span>一个人的</span></span>
@@ -435,7 +435,7 @@ html:not(.js) .ticker-track{animation:none}
         </div>
       </div>
       <div class="hero-meta anim">
-        <div class="row"><span class="label">Works</span><span class="v">15</span></div>
+        <div class="row"><span class="label">Works</span><span class="v">17</span></div>
         <div class="row"><span class="label">Since</span><span class="v">2023</span></div>
       </div>
     </div>
@@ -450,7 +450,7 @@ html:not(.js) .ticker-track{animation:none}
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>精选<em>Selected</em></h2>
-        <span class="label">Six Favourites / 06</span>
+        <span class="label">Eight Favourites / 08</span>
       </div>
     </div>
     <div class="h-track-wrap">
@@ -459,7 +459,7 @@ html:not(.js) .ticker-track{animation:none}
         <div class="h-progress"><i id="hBar"></i></div>
         <div class="h-hint">
           <span class="label" id="hHint">Scroll to explore →</span>
-          <span class="label" id="hCount">01 / 06</span>
+          <span class="label" id="hCount">01 / 08</span>
         </div>
       </div>
     </div>
@@ -548,6 +548,8 @@ html:not(.js) .ticker-track{animation:none}
 
   /* ================= 数据 ================= */
   const FEATURED = [
+    { id:'jift', name:'江西服装学院', en:'JIFT · Main Teaching Building', path:'jift/', cat:'Interactive',
+      desc:'从环形花园到中央穹顶，转动模型，看看主教学楼的日景和夜景。', tags:['Three.js','建筑建模','昼夜光影'] },
     { id:'critical-light', name:'临界光轨', en:'Critical Light', path:'critical-light/', cat:'Visual',
       desc:'切换引力透镜，追踪入射偏距只差 0.001 的两束光。', tags:['WebGL2','引力透镜','光路实验'] },
     { id:'relativity', name:'相对论光线追踪', en:'Relativistic Ray Tracing', path:'black-hole.html', cat:'Visual',
